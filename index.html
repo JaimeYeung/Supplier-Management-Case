@@ -283,13 +283,13 @@
 const MONTHS6 = ["Jan 26","Feb 26","Mar 26","Apr 26","May 26","Jun 26"];
 
 const SUPPLIERS = [
-  {id:"A", raw:1200, clean:1035, cleanPct:15.6, selfQC:96,   xdofQC:88,  staged:2.0,  qcGap:8.0,  yield:86.2, cost:8.70,  renewal:42, confidence:"High", quality:"green", action:"Expand"},
-  {id:"B", raw:2600, clean:1805, cleanPct:27.3, selfQC:99.5, xdofQC:78,  staged:11.0, qcGap:21.5, yield:69.4, cost:9.80,  renewal:42, confidence:"High", quality:"red",   action:"Fix"},
-  {id:"C", raw:900,  clean:568,  cleanPct:8.6,  selfQC:92,   xdofQC:65,  staged:3.0,  qcGap:27.0, yield:63.1, cost:9.83,  renewal:42, confidence:"High", quality:"red",   action:"Exit"},
-  {id:"D", raw:500,  clean:443,  cleanPct:6.7,  selfQC:95,   xdofQC:90,  staged:1.5,  qcGap:5.0,  yield:88.7, cost:12.92, renewal:42, confidence:"High", quality:"green", action:"Fix"},
-  {id:"E", raw:1400, clean:1261, cleanPct:19.1, selfQC:97,   xdofQC:91,  staged:1.0,  qcGap:6.0,  yield:90.1, cost:8.80,  renewal:42, confidence:"High", quality:"green", action:"Expand"},
-  {id:"F", raw:40,   clean:40,   cleanPct:0.6,  selfQC:100,  xdofQC:100, staged:0.0,  qcGap:0.0,  yield:null, cost:null,  renewal:42, confidence:"Low",  quality:null,    action:"Keep"},
-  {id:"G", raw:1800, clean:1469, cleanPct:22.2, selfQC:94,   xdofQC:85,  staged:4.0,  qcGap:9.0,  yield:81.6, cost:8.99,  renewal:42, confidence:"High", quality:"amber", action:"Keep"},
+  {id:"A", raw:1200, clean:1035, cleanPct:15.6, selfQC:96,   xdofQC:88,  staged:2.0,  qcGap:8.0,  yield:86.2, cost:8.70,  hrsTrend:"+5.3pp", yieldTrend:"+3.3pp", renewal:42, confidence:"High", quality:"green", action:"Expand"},
+  {id:"B", raw:2600, clean:1805, cleanPct:27.3, selfQC:99.5, xdofQC:78,  staged:11.0, qcGap:21.5, yield:69.4, cost:9.80,  hrsTrend:"-4.5pp", yieldTrend:"-2.2pp", renewal:42, confidence:"High", quality:"red",   action:"Fix"},
+  {id:"C", raw:900,  clean:568,  cleanPct:8.6,  selfQC:92,   xdofQC:65,  staged:3.0,  qcGap:27.0, yield:63.1, cost:9.83,  hrsTrend:"-6.3pp", yieldTrend:"+1.8pp", renewal:42, confidence:"High", quality:"red",   action:"Exit"},
+  {id:"D", raw:500,  clean:443,  cleanPct:6.7,  selfQC:95,   xdofQC:90,  staged:1.5,  qcGap:5.0,  yield:88.7, cost:12.92, hrsTrend:"+1.8pp", yieldTrend:"+1.9pp", renewal:42, confidence:"High", quality:"green", action:"Fix"},
+  {id:"E", raw:1400, clean:1261, cleanPct:19.1, selfQC:97,   xdofQC:91,  staged:1.0,  qcGap:6.0,  yield:90.1, cost:8.80,  hrsTrend:"+8.8pp", yieldTrend:"+3.3pp", renewal:42, confidence:"High", quality:"green", action:"Expand"},
+  {id:"F", raw:40,   clean:40,   cleanPct:0.6,  selfQC:100,  xdofQC:100, staged:0.0,  qcGap:0.0,  yield:null, cost:null,  hrsTrend:null,      yieldTrend:null,      renewal:42, confidence:"Low",  quality:null,    action:"Keep"},
+  {id:"G", raw:1800, clean:1469, cleanPct:22.2, selfQC:94,   xdofQC:85,  staged:4.0,  qcGap:9.0,  yield:81.6, cost:8.99,  hrsTrend:"-2.1pp", yieldTrend:"+1.6pp", renewal:42, confidence:"High", quality:"amber", action:"Keep"},
 ];
 
 const SUPPLIER_COLOR = {A:"var(--series-violet)",B:"var(--series-red)",C:"var(--series-orange)",D:"#1baf7a",E:"var(--series-blue)",F:"var(--series-gray)",G:"#008300"};
@@ -679,6 +679,8 @@ function buildXdofOverviewPage(){
       <td>${dash(s.qcGap!==null ? '+'+s.qcGap.toFixed(1)+'pp' : null)}</td>
       <td>${dash(s.yield!==null ? s.yield.toFixed(1)+'%' : null)}</td>
       <td>${dash(s.cost!==null ? '$'+s.cost.toFixed(2) : null)}</td>
+      <td>${dash(s.hrsTrend)}</td>
+      <td>${dash(s.yieldTrend)}</td>
       <td>${s.renewal} days</td>
       <td><span class="pill ${s.confidence==='High'?'green':s.confidence==='Medium'?'amber':'red'}">${s.confidence}</span></td>
       <td>${s.quality ? `<span class="dotstatus ${s.quality}"></span>` : '<span style="color:var(--text-muted)">—</span>'}</td>
@@ -706,7 +708,7 @@ function buildXdofOverviewPage(){
           <thead><tr>
             <th>Supplier</th><th>Raw Hrs</th><th>Clean Hrs (% Portfolio)</th><th>Self / XDOF QC</th>
             <th>Staged %</th><th>Self-report gap</th><th>Clean Yield</th>
-            <th>Effective Cost (/Clean Usable Hr)</th><th>Renewal</th><th>Confidence</th><th>Quality</th><th>Action</th>
+            <th>Effective Cost</th><th>Clean hrs vs 3 mon avg</th><th>Clean yield vs 3 mon avg</th><th>Renewal</th><th>Confidence</th><th>Quality</th><th>Action</th>
           </tr></thead>
           <tbody>${rows}</tbody>
         </table>
